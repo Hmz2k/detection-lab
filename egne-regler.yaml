@@ -1,0 +1,21 @@
+customRules:
+  egne-regler.yaml: |-
+    - rule: Lesing av service account token
+      desc: Noen leste Kubernetes tokenet inne i en container
+      condition: >
+        open_read and container
+        and fd.name startswith /var/run/secrets/kubernetes.io/serviceaccount
+        and proc.name in (cat, head, tail, less, more)
+      output: "Token lest i container (prosess=%proc.name fil=%fd.name pod=%k8s.pod.name)"
+      priority: WARNING
+      tags: [container, mitre_credential_access, T1528]
+
+    - rule: Drop and execute new binary in container
+      condition: and not (proc.name = mount and proc.cmdline contains "kubernetes.io~projected")
+      override:
+        condition: append
+
+    - rule: Clear Log Activities
+      condition: and not (container.id = host and fd.name startswith /var/lib/containerd/)
+      override:
+        condition: append
