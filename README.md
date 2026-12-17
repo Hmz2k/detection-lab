@@ -248,7 +248,7 @@ Ingen falske positiver kom. Et ekte angrep i samme pod ble fortsatt fanget som C
 
 ![Virker](bilder/31_justering_virker_BEVIS.png)
 
-## Funn
+### Funn
 
 1. Alle fire angrep ble oppdaget med standardreglene.
 2. Én regel dekker ikke alt. Shell regelen fanget ikke `kubectl exec` uten terminal, men en annen regel gjorde det.
